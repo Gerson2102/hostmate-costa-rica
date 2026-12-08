@@ -29,44 +29,38 @@ export function TeamSection() {
           <span className="text-primary">{t.team.headlineHighlight}</span>
         </h2>
 
-        {/* Single centered team member */}
-        <div className="mx-auto max-w-xl">
-          {teamMembers.map((member) => {
-            const person = t.team[member.id];
-            return (
-              <article key={member.id} className="reveal flex flex-col items-center text-center">
-                {/* Photo with name badge */}
-                <div className="relative mb-6">
-                  <div className="relative w-48 h-48 sm:w-56 sm:h-56 lg:w-64 lg:h-64 rounded-full overflow-hidden">
-                    <Image
-                      src={member.photo}
-                      alt={member.alt}
-                      fill
-                      sizes="(max-width: 640px) 192px, (max-width: 1024px) 224px, 256px"
-                      className="object-cover"
-                      loading="lazy"
-                    />
-                  </div>
-                  <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-white px-6 py-3 rounded-full shadow-lg shadow-black/10 border border-black/5">
-                    <p className="text-foreground font-bold text-lg">{person.name}</p>
-                  </div>
-                </div>
+        {teamMembers.map((member) => {
+          const person = t.team[member.id];
+          return (
+            <article
+              key={member.id}
+              className="reveal mx-auto max-w-md md:max-w-none grid md:grid-cols-2 items-center gap-10 lg:gap-16"
+            >
+              {/* Full portrait at its own 1024x1165 ratio: no crop, no layout shift */}
+              <Image
+                src={member.photo}
+                alt={member.alt}
+                width={1024}
+                height={1165}
+                className="w-full h-auto rounded-3xl"
+                loading="lazy"
+              />
 
-                <p className="text-primary-dark text-sm font-semibold mt-8 mb-3">
-                  {person.role}
-                </p>
+              <div>
+                <h3 className="text-3xl lg:text-4xl font-bold text-foreground">{person.name}</h3>
+                <p className="text-primary-dark font-semibold mt-1">{person.role}</p>
 
-                <p className="text-foreground font-semibold text-lg mb-4">
+                <p className="text-foreground font-semibold text-lg mt-6 mb-4">
                   {person.greeting}
                 </p>
 
-                <p className="text-muted text-base lg:text-lg leading-relaxed max-w-md whitespace-pre-line">
+                <p className="text-muted text-base lg:text-lg leading-relaxed whitespace-pre-line">
                   {person.bio}
                 </p>
-              </article>
-            );
-          })}
-        </div>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
   );
