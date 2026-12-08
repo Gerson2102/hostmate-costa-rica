@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { useLanguage } from '@/lib/LanguageContext';
 
 interface TeamMember {
-  id: 'vanessa' | 'julian';
+  id: 'vanessa';
   photo: string;
   alt: string;
 }
@@ -14,12 +14,7 @@ const teamMembers: TeamMember[] = [
   {
     id: 'vanessa',
     photo: '/assets/Vanessa.webp',
-    alt: 'Vanessa - Co-founder of Hostmate Costa Rica',
-  },
-  {
-    id: 'julian',
-    photo: '/assets/Julian.webp',
-    alt: 'Julian - Co-founder of Hostmate Costa Rica',
+    alt: 'Vanessa - Founder of Hostmate Costa Rica',
   },
 ];
 
@@ -34,8 +29,8 @@ export function TeamSection() {
           <span className="text-primary">{t.team.headlineHighlight}</span>
         </h2>
 
-        {/* Team Members Grid - 1 col mobile, 2 col tablet+ */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-8 lg:gap-12">
+        {/* Single centered team member */}
+        <div className="mx-auto max-w-xl">
           {teamMembers.map((member) => {
             const person = t.team[member.id];
             return (
