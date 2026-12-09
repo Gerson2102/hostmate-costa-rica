@@ -195,6 +195,77 @@ export const translations = {
       buttonText: 'Be Part of Hostmate',
     },
 
+    // Market study page
+    marketStudy: {
+      serviceLink: "See what's included and pricing",
+      homeLabel: 'Hostmate home',
+      headline: 'Market & Revenue Potential Study',
+      intro: 'Know what your property can earn before you price it, with a clear projection built on its location, features and nearby competition.',
+      price: '$50',
+      priceNote: 'USD',
+      delivery: 'Delivery in about 8–15 days',
+      payCta: 'How to pay',
+      includedTitle: 'What does our Market & Revenue Potential Study include?',
+      items: [
+        {
+          title: 'Property evaluation',
+          description: 'Analysis of the features, capacity, location, amenities and market segment.',
+        },
+        {
+          title: 'Revenue potential',
+          description: 'Estimate of annual gross revenue, average occupancy, average daily rate (ADR) and nights sold.',
+        },
+        {
+          title: 'Monthly revenue projection',
+          description: 'Breakdown of estimated revenue and occupancy across the 12 months of the year, accounting for seasonality.',
+        },
+        {
+          title: 'Recommended rate structure',
+          description: 'Pricing strategy for high, mid and low season, Holy Week and weekends.',
+        },
+        {
+          title: 'Direct competition analysis',
+          description: 'Comparison with similar properties in the area, including rates, estimated occupancy, ratings, projected revenue and positioning.',
+        },
+        {
+          title: 'Amenities and differentiators analysis',
+          description: 'Identification of high-value features and opportunities to make the property more competitive.',
+        },
+        {
+          title: 'Strategic positioning',
+          description: 'Assessment of the market segment, competitive advantages and opportunities to stand out from other properties.',
+        },
+        {
+          title: 'Profitability scenarios',
+          description: 'Financial projections under conservative, base and optimistic scenarios to visualize different income possibilities.',
+        },
+      ],
+      payTitle: 'How to pay',
+      steps: [
+        'Pay by SINPE Móvil or bank transfer.',
+        'Send your receipt to Vanessa on WhatsApp.',
+        'Vanessa contacts you to collect your property details. Delivery takes about 8–15 days.',
+      ],
+      sinpeTitle: 'SINPE Móvil',
+      bankTitle: 'Bank transfer (USD)',
+      labels: {
+        number: 'Number',
+        amount: 'Amount',
+        name: 'Name',
+        holder: 'Account holder',
+        bank: 'Bank',
+        account: 'BAC account number',
+        iban: 'IBAN',
+        currency: 'Currency',
+      },
+      sinpeAmount: '₡25,000',
+      copy: 'Copy',
+      copied: 'Copied',
+      nameNote: 'Write your full name in the transfer description so Vanessa can match your payment.',
+      whatsappCta: 'Send receipt on WhatsApp',
+      whatsappMessage: 'Hi Vanessa! I just paid for the Market & Revenue Potential Study. Here is my receipt.',
+    },
+
     // Footer
     footer: {
       description: 'Your trusted partner for property management in Costa Rica. Maximize your revenue without the hassle.',
@@ -408,6 +479,77 @@ export const translations = {
       headline: 'Trabaja con Nosotros',
       subtitle: '¿Te apasiona la hospitalidad y la administración de propiedades? Estamos buscando personas talentosas para unirse a nuestro equipo en crecimiento. Aplica hoy y forma parte de la familia Hostmate.',
       buttonText: 'Sé Parte de Hostmate',
+    },
+
+    // Market study page
+    marketStudy: {
+      serviceLink: 'Ver qué incluye y precio',
+      homeLabel: 'Inicio de Hostmate',
+      headline: 'Estudio de Mercado y Potencial de Ingresos',
+      intro: 'Conozca cuánto puede generar su propiedad antes de fijar precios, con una proyección basada en su ubicación, características y competencia cercana.',
+      price: '$50',
+      priceNote: 'USD',
+      delivery: 'Entrega en aproximadamente 8–15 días',
+      payCta: 'Cómo pagar',
+      includedTitle: '¿Qué incluye nuestro Estudio de Mercado y Potencial de Ingresos?',
+      items: [
+        {
+          title: 'Evaluación de la propiedad',
+          description: 'Análisis de las características, capacidad, ubicación, amenidades y segmento de mercado.',
+        },
+        {
+          title: 'Proyección de ingresos (Revenue Potential)',
+          description: 'Estimación de ingresos brutos anuales, ocupación promedio, tarifa diaria promedio (ADR) y noches vendidas.',
+        },
+        {
+          title: 'Proyección mensual de ingresos',
+          description: 'Desglose de ingresos y ocupación estimada durante los 12 meses del año, considerando la estacionalidad.',
+        },
+        {
+          title: 'Estructura de tarifas recomendada',
+          description: 'Estrategia de precios por temporada alta, media, baja, Semana Santa y fines de semana.',
+        },
+        {
+          title: 'Análisis de competencia directa',
+          description: 'Comparación con propiedades similares en la zona, incluyendo tarifas, ocupación estimada, calificaciones, ingresos proyectados y posicionamiento.',
+        },
+        {
+          title: 'Análisis de amenidades y diferenciadores',
+          description: 'Identificación de características de alto valor comercial y oportunidades para incrementar la competitividad de la propiedad.',
+        },
+        {
+          title: 'Posicionamiento estratégico',
+          description: 'Evaluación del segmento de mercado, ventajas competitivas y oportunidades para destacar frente a otras propiedades.',
+        },
+        {
+          title: 'Escenarios de rentabilidad',
+          description: 'Proyecciones financieras bajo escenarios conservador, base y optimista para visualizar diferentes posibilidades de ingresos.',
+        },
+      ],
+      payTitle: 'Cómo pagar',
+      steps: [
+        'Pague por SINPE Móvil o transferencia bancaria.',
+        'Envíe su comprobante a Vanessa por WhatsApp.',
+        'Vanessa se pondrá en contacto con usted para recopilar los datos de su propiedad. La entrega toma aproximadamente 8–15 días.',
+      ],
+      sinpeTitle: 'SINPE Móvil',
+      bankTitle: 'Transferencia bancaria (USD)',
+      labels: {
+        number: 'Número',
+        amount: 'Monto',
+        name: 'Nombre',
+        holder: 'Titular de la cuenta',
+        bank: 'Banco',
+        account: 'Número de cuenta BAC',
+        iban: 'IBAN',
+        currency: 'Moneda',
+      },
+      sinpeAmount: '₡25.000',
+      copy: 'Copiar',
+      copied: 'Copiado',
+      nameNote: 'Escriba su nombre completo en la descripción de la transferencia para que Vanessa pueda identificar su pago.',
+      whatsappCta: 'Enviar comprobante por WhatsApp',
+      whatsappMessage: '¡Hola Vanessa! Acabo de pagar el Estudio de Mercado y Potencial de Ingresos. Le adjunto el comprobante.',
     },
 
     // Footer

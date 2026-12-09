@@ -24,8 +24,11 @@ const serviceIcons = [
   Sparkles,
 ];
 
+// Index of the Market Research service in t.services.items
+const MARKET_STUDY_INDEX = 5;
+
 export function Services() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   return (
     <section
@@ -48,6 +51,14 @@ export function Services() {
                     {service.title}
                   </h3>
                   <p className="mt-2 text-muted leading-relaxed">{service.description}</p>
+                  {index === MARKET_STUDY_INDEX && (
+                    <a
+                      href={language === 'es' ? '/es/estudio-de-mercado/' : '/market-study/'}
+                      className="mt-2 inline-block font-medium text-primary-dark hover:text-primary transition-colors"
+                    >
+                      {t.marketStudy.serviceLink}
+                    </a>
+                  )}
                 </div>
               </li>
             );

@@ -1,15 +1,23 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useLanguage } from '@/lib/LanguageContext';
 
-const options = [
-  { lang: 'en', label: 'EN', name: 'English', href: '/' },
-  { lang: 'es', label: 'ES', name: 'Español', href: '/es/' },
+// [en, es] URL pairs; unknown paths fall back to the home pair
+const pairs = [
+  ['/', '/es/'],
+  ['/market-study/', '/es/estudio-de-mercado/'],
 ] as const;
 
 export function LanguageSwitcher() {
   const { language, t } = useLanguage();
+  const path = (usePathname() || '/').replace(/\/?$/, '/');
+  const [enHref, esHref] = pairs.find((p) => p.includes(path as never)) ?? pairs[0];
+  const options = [
+    { lang: 'en', label: 'EN', name: 'English', href: enHref },
+    { lang: 'es', label: 'ES', name: 'Español', href: esHref },
+  ] as const;
 
   return (
     <div
