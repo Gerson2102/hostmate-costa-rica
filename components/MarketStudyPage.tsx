@@ -1,7 +1,6 @@
 'use client';
 
-import { useState } from 'react';
-import Link from 'next/link';
+import { useState, type CSSProperties } from 'react';
 import { Check, Copy, MessageCircle } from 'lucide-react';
 import { LanguageProvider, useLanguage } from '@/lib/LanguageContext';
 import type { Language } from '@/lib/translations';
@@ -92,11 +91,12 @@ function Content() {
       </a>
 
       <header className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between">
-        <Link href={home} aria-label={m.homeLabel} className="flex items-center flex-shrink-0">
+        {/* Plain <a>: a full navigation, so the page transition plays */}
+        <a href={home} aria-label={m.homeLabel} className="flex items-center flex-shrink-0">
           <span className="text-xl font-bold text-foreground tracking-tight">
             host<span className="text-primary">mate</span>
           </span>
-        </Link>
+        </a>
         <LanguageSwitcher />
       </header>
 
@@ -106,12 +106,12 @@ function Content() {
       >
         {/* Payment panel starts beside the intro on desktop, so it is on the first screen */}
         <div>
-          <section className="reveal">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] text-foreground text-balance">
+          <section>
+            <h1 style={{ '--i': 0 } as CSSProperties} className="hero-rise text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] text-foreground text-balance">
               {m.headline}
             </h1>
-            <p className="mt-6 text-lg text-muted leading-relaxed">{m.intro}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <p style={{ '--i': 1 } as CSSProperties} className="hero-rise mt-6 text-lg text-muted leading-relaxed">{m.intro}</p>
+            <div style={{ '--i': 2 } as CSSProperties} className="hero-rise mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
               <div className="flex items-baseline gap-2">
                 <span className="text-5xl sm:text-6xl font-bold text-foreground">{m.price}</span>
                 <span className="text-muted">{m.priceNote}</span>
@@ -120,13 +120,14 @@ function Content() {
             </div>
             <a
               href="#pay"
-              className="mt-8 inline-flex items-center gap-2 px-6 py-3 bg-primary-dark text-white font-medium rounded-full hover:bg-primary transition-colors lg:hidden"
+              style={{ '--i': 3 } as CSSProperties}
+              className="hero-rise mt-8 inline-flex items-center gap-2 px-6 py-3 bg-primary-dark text-white font-medium rounded-full hover:bg-primary transition-colors lg:hidden"
             >
               {m.payCta}
             </a>
           </section>
 
-          <section className="reveal mt-16">
+          <section style={{ '--i': 4 } as CSSProperties} className="hero-rise mt-16">
             <h2 className="text-2xl sm:text-3xl font-bold text-foreground text-balance">
               {m.includedTitle}
             </h2>
@@ -144,7 +145,8 @@ function Content() {
         <section
           id="pay"
           aria-labelledby="pay-title"
-          className="reveal scroll-mt-8 rounded-3xl bg-background-elevated p-6 sm:p-8"
+          style={{ '--i': 3 } as CSSProperties}
+          className="hero-rise scroll-mt-8 rounded-3xl bg-background-elevated p-6 sm:p-8"
         >
           <h2 id="pay-title" className="text-2xl sm:text-3xl font-bold text-foreground">
             {m.payTitle}

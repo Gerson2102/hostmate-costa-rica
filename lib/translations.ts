@@ -13,6 +13,7 @@ export const translations = {
       workWithUs: 'Work With Us',
       bookConsultation: 'Book Consultation',
       contact: 'Contact',
+      marketStudy: 'Market Study',
     },
 
     // Screen reader labels
@@ -197,7 +198,13 @@ export const translations = {
 
     // Market study page
     marketStudy: {
+      path: '/market-study/',
       serviceLink: "See what's included and pricing",
+      band: {
+        headline: 'Know what your property can earn',
+        text: 'Our Market & Revenue Potential Study projects your income, occupancy and rates against similar properties nearby. $50, delivered in about 8–15 days.',
+        cta: 'See the study',
+      },
       homeLabel: 'Hostmate home',
       headline: 'Market & Revenue Potential Study',
       intro: 'Know what your property can earn before you price it, with a clear projection built on its location, features and nearby competition.',
@@ -275,6 +282,7 @@ export const translations = {
         about: 'About Us',
         services: 'Services',
         properties: 'Properties',
+        marketStudy: 'Market Study',
         booking: 'Book Consultation',
       },
       rights: 'All rights reserved.',
@@ -299,6 +307,7 @@ export const translations = {
       workWithUs: 'Trabaja con Nosotros',
       bookConsultation: 'Agendar Consulta',
       contact: 'Contacto',
+      marketStudy: 'Estudio de Mercado',
     },
 
     // Screen reader labels
@@ -483,7 +492,13 @@ export const translations = {
 
     // Market study page
     marketStudy: {
+      path: '/es/estudio-de-mercado/',
       serviceLink: 'Ver qué incluye y precio',
+      band: {
+        headline: 'Conozca cuánto puede generar su propiedad',
+        text: 'Nuestro Estudio de Mercado y Potencial de Ingresos proyecta sus ingresos, ocupación y tarifas frente a propiedades similares de la zona. $50, entregado en aproximadamente 8–15 días.',
+        cta: 'Ver el estudio',
+      },
       homeLabel: 'Inicio de Hostmate',
       headline: 'Estudio de Mercado y Potencial de Ingresos',
       intro: 'Conozca cuánto puede generar su propiedad antes de fijar precios, con una proyección basada en su ubicación, características y competencia cercana.',
@@ -561,6 +576,7 @@ export const translations = {
         about: 'Sobre Nosotros',
         services: 'Servicios',
         properties: 'Propiedades',
+        marketStudy: 'Estudio de Mercado',
         booking: 'Agendar Consulta',
       },
       rights: 'Todos los derechos reservados.',

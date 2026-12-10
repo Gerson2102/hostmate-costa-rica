@@ -86,7 +86,7 @@ html {
 /* ===== Hero entrance =====
    The inline script in layout.tsx sets one class on <html> before first paint:
    .intro  first home visit of the session: "host" + "mate" join, the doors open (~2s)
-   .enter  later visits: the hero arrives on its own (~0.9s)
+   .enter  later home visits and the market study page: the first screen arrives (~0.9s)
    No class (reduced motion, no JS): nothing animates and everything is visible. */
 .intro-doors {
   display: none;
@@ -168,6 +168,41 @@ html {
 
 :is(.intro, .enter) .hero-rise {
   animation: rise calc(var(--entrance-dur) - 0.1s) var(--ease-out-expo) calc(var(--entrance-start) + var(--i, 0) * var(--stagger)) both;
+}
+
+/* ===== Page transitions =====
+   Cross-document view transition on same-origin navigations (Chrome/Edge 126+, Safari 18.2+;
+   other browsers navigate instantly). The old page recedes quickly; the new one fades in while
+   its first screen rises through the .enter entrance above. Off for reduced motion. */
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+::view-transition-old(root) {
+  animation: page-out 200ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 450ms var(--ease-out-expo) both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

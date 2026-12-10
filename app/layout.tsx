@@ -122,16 +122,21 @@ export default function RootLayout({
 
         {/* Before first paint:
             1. Set lang for the Spanish route (one root layout can't vary it per route).
-            2. Pick the hero entrance (CSS in globals.css): "intro" (doors) on the first home
-               visit of the session, "enter" (hero only) after that. No class = no animation
+            2. Pick the entrance (CSS in globals.css): "intro" (doors) on the first home
+               visit of the session, "enter" (first screen only) after that and on the
+               market study page, which leaves the home intro unspent. No class = no animation
                (reduced motion, no JS). Classes are dropped once it ends so client-side
                language switches don't replay it. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "(function(){var d=document.documentElement,p=location.pathname;if(p.indexOf('/es')===0)d.lang='es';if(!/^\\/(es\\/?)?$/.test(p)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var seen;try{seen=sessionStorage.getItem('hm-intro');sessionStorage.setItem('hm-intro','1')}catch(e){seen=1}d.classList.add(seen?'enter':'intro');setTimeout(function(){d.classList.remove('intro','enter')},3300)})();",
+              "(function(){var d=document.documentElement,p=location.pathname;if(p.indexOf('/es')===0)d.lang='es';var home=/^\\/(es\\/?)?$/.test(p),study=/^\\/(market-study|es\\/estudio-de-mercado)\\/?$/.test(p);if(!(home||study)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var seen=1;if(home)try{seen=sessionStorage.getItem('hm-intro');sessionStorage.setItem('hm-intro','1')}catch(e){seen=1}d.classList.add(seen?'enter':'intro');setTimeout(function(){d.classList.remove('intro','enter')},3300)})();",
           }}
         />
+
+        {/* Page transitions: hold the first paint until <main> is parsed, so the view
+            transition fades into a complete page instead of a blank one */}
+        <link rel="expect" href="#main" {...({ blocking: 'render' } as object)} />
       </head>
       <body className={`${inter.variable} antialiased`}>
         <SmoothScroll>

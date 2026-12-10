@@ -31,6 +31,7 @@ export function Navigation() {
   const navLinks = [
     { label: t.nav.about, href: '#nosotros' },
     { label: t.nav.services, href: '#servicios' },
+    { label: t.nav.marketStudy, href: t.marketStudy.path },
     { label: t.nav.properties, href: '#propiedades' },
     { label: t.nav.testimonials, href: '#testimonios' },
     { label: t.nav.contact, href: '#agendar' },
@@ -147,7 +148,7 @@ export function Navigation() {
           </a>
 
           {/* Desktop Links */}
-          <div className="hidden lg:flex items-center gap-1">
+          <div className="hidden xl:flex items-center gap-1">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.slice(1);
               return (
@@ -155,7 +156,7 @@ export function Navigation() {
                   key={link.href}
                   href={link.href}
                   onClick={handleNavClick}
-                  className={`relative px-3 py-2 text-sm font-medium transition-colors duration-200 ${
+                  className={`relative px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors duration-200 ${
                     isActive ? 'text-foreground' : 'text-muted hover:text-foreground'
                   }`}
                 >
@@ -178,14 +179,14 @@ export function Navigation() {
               href="https://calendly.com/hostmatecostarica-info/30min"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-primary-dark hover:bg-primary text-white px-4 py-2 rounded-full text-sm font-medium transition-colors duration-200 ml-2"
+              className="bg-primary-dark hover:bg-primary text-white px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors duration-200 ml-2"
             >
               {t.nav.bookConsultation}
             </a>
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="lg:hidden flex items-center gap-3">
+          <div className="xl:hidden flex items-center gap-3">
             <LanguageSwitcher />
             <button
               className="text-foreground p-2 -mr-2"
@@ -216,7 +217,7 @@ export function Navigation() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            className="lg:hidden fixed inset-0 bg-black/40 z-[-1]"
+            className="xl:hidden fixed inset-0 bg-black/40 z-[-1]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -231,7 +232,7 @@ export function Navigation() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            className="lg:hidden mt-2 mx-4"
+            className="xl:hidden mt-2 mx-4"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}

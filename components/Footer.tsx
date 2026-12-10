@@ -37,6 +37,7 @@ export function Footer() {
     { label: t.footer.links.about, href: `${home}#nosotros` },
     { label: t.footer.links.services, href: `${home}#servicios` },
     { label: t.footer.links.properties, href: `${home}#propiedades` },
+    { label: t.footer.links.marketStudy, href: t.marketStudy.path },
     { label: t.footer.links.booking, href: 'https://calendly.com/hostmatecostarica-info/30min', highlight: true, external: true },
   ];
 
