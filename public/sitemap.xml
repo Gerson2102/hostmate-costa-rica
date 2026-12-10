@@ -14,4 +14,18 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://hostmatecostarica.com/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hostmatecostarica.com/"/>
   </url>
+  <url>
+    <loc>https://hostmatecostarica.com/market-study/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hostmatecostarica.com/market-study/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hostmatecostarica.com/es/estudio-de-mercado/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hostmatecostarica.com/market-study/"/>
+  </url>
+  <url>
+    <loc>https://hostmatecostarica.com/es/estudio-de-mercado/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hostmatecostarica.com/market-study/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hostmatecostarica.com/es/estudio-de-mercado/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hostmatecostarica.com/market-study/"/>
+  </url>
 </urlset>

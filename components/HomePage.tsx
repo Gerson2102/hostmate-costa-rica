@@ -1,6 +1,7 @@
 import dynamic from 'next/dynamic';
 import { Navigation } from '@/components/Navigation';
 import { Hero } from '@/components/Hero';
+import { MarketStudyBand } from '@/components/MarketStudyBand';
 import { LanguageProvider } from '@/lib/LanguageContext';
 import { translations, type Language } from '@/lib/translations';
 
@@ -94,6 +95,9 @@ export function HomePage({ language }: { language: Language }) {
 
           {/* Services Section */}
           <Services />
+
+          {/* Market Study promo band */}
+          <MarketStudyBand />
 
           {/* Properties Section */}
           <Properties />
