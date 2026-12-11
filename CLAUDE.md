@@ -2,11 +2,6 @@
 
 Bilingual (EN/ES) property management website. Single-page app with cinematic animations and smooth scrolling.
 
-## Tech Stack
-
-Next.js 15.5.7 | React 19 | TypeScript 5 | Tailwind CSS 4
-Framer Motion 11 | Lenis 1.3 (smooth scroll, desktop only)
-
 ## Critical Rules
 
 ### Tailwind CSS 4 - NO Manual Resets
@@ -40,14 +35,6 @@ const { t, language } = useLanguage();
 | `--color-secondary` | #2D5BFF | Blue accent |
 | `--color-foreground` | #1A1A2E | Primary text |
 | `--color-muted` | #64748B | Secondary text |
-
-## Complex Components
-
-**Services.tsx** - Static two-column list of the 8 services (icon, title, description).
-
-**Properties.tsx** - Filter system + carousel. Bilingual fields: `name[language]`, `description[language]`
-
-**SmoothScroll.tsx** - Lenis (`autoRaf`), only >= 768px and without reduced motion.
 
 ## Deployment
 
