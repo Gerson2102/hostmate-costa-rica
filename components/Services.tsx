@@ -3,12 +3,14 @@
 import {
   Globe,
   Calendar,
-  Palette,
+  BadgePercent,
   Megaphone,
   MessageCircle,
   TrendingUp,
   Camera,
   Sparkles,
+  ClipboardList,
+  Calculator,
 } from 'lucide-react';
 import { useLanguage } from '@/lib/LanguageContext';
 
@@ -16,12 +18,14 @@ import { useLanguage } from '@/lib/LanguageContext';
 const serviceIcons = [
   Globe,
   Calendar,
-  Palette,
+  BadgePercent,
   Megaphone,
   MessageCircle,
   TrendingUp,
   Camera,
   Sparkles,
+  ClipboardList,
+  Calculator,
 ];
 
 // Index of the Market Research service in t.services.items
