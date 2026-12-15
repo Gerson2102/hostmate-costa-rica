@@ -196,4 +196,38 @@ export const properties: Property[] = [
     rating: 4.75,
     reviewCount: 8,
   },
+  {
+    id: 'casita-mia',
+    name: {
+      en: 'Casita Mía with Private Pool',
+      es: 'Casita Mía con Piscina Privada',
+    },
+    description: {
+      en: 'A cozy tropical getaway with a private pool, spacious outdoor areas and a peaceful atmosphere. Enjoy an entire home with air-conditioned bedrooms and complete privacy. Just 10 minutes from Playa Grande and Flamingo and 20 minutes from Tamarindo — the perfect base to explore the beaches of Guanacaste or simply relax by the pool.',
+      es: 'Un acogedor refugio tropical con piscina privada, amplias áreas al aire libre y un ambiente tranquilo, ideal para descansar y desconectarse. Disfruta de la casa completa, habitaciones con aire acondicionado y total privacidad. A tan solo 10 minutos de Playa Grande y Flamingo, y a 20 minutos de Tamarindo — el punto de partida perfecto para explorar las playas de Guanacaste o simplemente relajarte junto a la piscina.',
+    },
+    accommodationType: 'entire_home',
+    location: {
+      en: 'Matapalo, Santa Cruz, Guanacaste',
+      es: 'Matapalo, Santa Cruz, Guanacaste',
+    },
+    images: [
+      '/images/properties/casita-mia-1.webp',
+      '/images/properties/casita-mia-2.webp',
+      '/images/properties/casita-mia-3.webp',
+      '/images/properties/casita-mia-4.webp',
+      '/images/properties/casita-mia-5.webp',
+      '/images/properties/casita-mia-6.webp',
+      '/images/properties/casita-mia-7.webp',
+      '/images/properties/casita-mia-8.webp',
+    ],
+    externalUrl: 'https://www.airbnb.com/rooms/1811737668948471094',
+    externalPlatform: 'airbnb',
+    features: {
+      guests: 4,
+      bedrooms: 2,
+      beds: 3,
+      bathrooms: 1,
+    },
+  },
 ];
