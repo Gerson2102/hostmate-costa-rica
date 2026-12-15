@@ -37,7 +37,7 @@ export const translations = {
     hero: {
       headline1: 'Your Property,',
       headline2: 'Our Passion',
-      subtitle: 'Professional property management for Airbnb, Booking, and more. Maximize your revenue without the hassle.',
+      subtitle: 'Professional property management for Airbnb. Maximize your revenue without the hassle.',
       cta: 'Book Your Free Consultation',
       card: {
         yourProperty: 'Your Property',
@@ -56,7 +56,7 @@ export const translations = {
     about: {
       headline1: 'Your Trusted',
       headline2: 'Partner',
-      paragraph1: 'We are a company dedicated to property management for Airbnb, Booking, and other platforms. Our main goal is to provide real estate investors and independent owners the opportunity to',
+      paragraph1: 'We are a company dedicated to property management for Airbnb. Our main goal is to provide real estate investors and independent owners the opportunity to',
       paragraph1Highlight: 'generate profitability',
       paragraph1End: 'with their investments.',
       paragraph2: 'At Hostmate, we provide you with the best co-host for your properties, advise you on how to become a',
@@ -93,15 +93,15 @@ export const translations = {
       items: [
         {
           title: 'Property Listing',
-          description: 'Your property will be listed on the right platforms to get the most bookings.',
+          description: 'Your property will be listed on Airbnb and set up to get the most bookings.',
         },
         {
-          title: 'Calendar Management',
+          title: 'Calendar Optimization',
           description: 'Your property calendar will always be updated and synchronized.',
         },
         {
-          title: 'Decoration Consulting',
-          description: 'We visit your property and provide a personalized assessment to improve decoration and basic elements.',
+          title: 'Rate Optimization',
+          description: 'Your rates are always optimized, including seasonal rate adjustments and the management of discounts and pricing policies.',
         },
         {
           title: 'Property Marketing',
@@ -122,6 +122,14 @@ export const translations = {
         {
           title: 'Housekeeping',
           description: 'Cleaning staff with high quality standards and customer service.',
+        },
+        {
+          title: 'Airbnb Listing Setup from Scratch',
+          description: 'We create your listing from scratch based on the market study, photography, calendar and rate setup, and the configuration for tax reporting, charges and payouts.',
+        },
+        {
+          title: 'Accounting Advisory',
+          description: 'We work with accountants who have more than 10 years of experience in tax matters for lodging, and we will give you the best option so you always stay up to date with your tax obligations.',
         },
       ],
     },
@@ -331,7 +339,7 @@ export const translations = {
     hero: {
       headline1: 'Tu Propiedad,',
       headline2: 'Nuestra Pasión',
-      subtitle: 'Administración profesional de alojamientos para Airbnb, Booking y más. Maximiza tu rentabilidad sin preocupaciones.',
+      subtitle: 'Administración profesional de alojamientos para Airbnb. Maximiza tu rentabilidad sin preocupaciones.',
       cta: 'Agenda tu Consulta Gratis',
       card: {
         yourProperty: 'Tu Propiedad',
@@ -350,7 +358,7 @@ export const translations = {
     about: {
       headline1: 'Tu Socio de',
       headline2: 'Confianza',
-      paragraph1: 'Somos una empresa dedicada a la administración de alojamientos para Airbnb, Booking y otras aplicaciones. Nuestro principal objetivo es brindarle a inversionistas inmobiliarios y dueños independientes la oportunidad de',
+      paragraph1: 'Somos una empresa dedicada a la administración de alojamientos para Airbnb. Nuestro principal objetivo es brindarle a inversionistas inmobiliarios y dueños independientes la oportunidad de',
       paragraph1Highlight: 'generar rentabilidad',
       paragraph1End: 'con sus inversiones.',
       paragraph2: 'En Hostmate te brindamos el mejor co-anfitrión para tus propiedades, además te asesoramos en cómo llegar a ser un',
@@ -387,15 +395,15 @@ export const translations = {
       items: [
         {
           title: 'Publicación de la Propiedad',
-          description: 'Tu alojamiento estará publicado en las aplicaciones adecuadas para obtener la mayor cantidad de reservas.',
+          description: 'Tu alojamiento estará publicado en Airbnb y configurado para obtener la mayor cantidad de reservas.',
         },
         {
-          title: 'Administración de Calendarios',
+          title: 'Optimización de Calendarios',
           description: 'El calendario de tu alojamiento estará siempre actualizado y sincronizado.',
         },
         {
-          title: 'Asesoría de Decoración',
-          description: 'Vamos a tu alojamiento y hacemos un diagnóstico personalizado para mejorar la decoración y elementos básicos.',
+          title: 'Optimización de Tarifas',
+          description: 'Las tarifas siempre son optimizadas, esto incluye ajuste de tarifas por temporada, manejo de descuentos y políticas en las tarifas.',
         },
         {
           title: 'Publicidad del Alojamiento',
@@ -416,6 +424,14 @@ export const translations = {
         {
           title: 'Housekeeping',
           description: 'Personal de limpieza con altos estándares de calidad y servicio al cliente.',
+        },
+        {
+          title: 'Creación de Anuncios en Airbnb desde Cero',
+          description: 'Brindamos la creación de anuncios desde cero tomando en cuenta el estudio de mercado, fotografías, configuración de calendarios y tarifas, y configuración para la declaración de impuestos, cobros y pagos.',
+        },
+        {
+          title: 'Asesoría Contable',
+          description: 'Trabajamos con contadores con más de 10 años de experiencia en asuntos tributarios para alojamientos. Te brindaremos la mejor opción para que siempre estés al día con tus responsabilidades tributarias.',
         },
       ],
     },
