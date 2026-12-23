@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { HomePage } from '@/components/HomePage';
 
 export const metadata: Metadata = {
-  title: "Administración de Propiedades en Nosara y Guanacaste | Hostmate",
-  description: "Administración de Airbnb y alquileres vacacionales en Nosara, Guanacaste. Anuncios, huéspedes, limpieza y marketing. Agenda tu consulta gratis.",
+  title: "Administración de Propiedades en Costa Rica | Hostmate",
+  description: "Administración de Airbnb y alquileres vacacionales en todo Costa Rica. Anuncios, huéspedes, limpieza y marketing. Agenda tu consulta gratis.",
   alternates: {
     canonical: "https://hostmatecostarica.com/es/",
     languages: {
@@ -13,8 +13,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Administración de Propiedades en Nosara y Guanacaste | Hostmate",
-    description: "Administración de Airbnb y alquileres vacacionales en Nosara, Guanacaste. Anuncios, huéspedes, limpieza y marketing. Agenda tu consulta gratis.",
+    title: "Administración de Propiedades en Costa Rica | Hostmate",
+    description: "Administración de Airbnb y alquileres vacacionales en todo Costa Rica. Anuncios, huéspedes, limpieza y marketing. Agenda tu consulta gratis.",
     url: "https://hostmatecostarica.com/es/",
     siteName: "Hostmate Costa Rica",
     images: [
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
         url: "https://hostmatecostarica.com/images/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Hostmate Costa Rica - Administración de Propiedades en Nosara y Guanacaste",
+        alt: "Hostmate Costa Rica - Administración de Propiedades en Costa Rica",
       },
     ],
     locale: "es_CR",
@@ -31,8 +31,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Administración de Propiedades en Nosara y Guanacaste | Hostmate",
-    description: "Administración de Airbnb y alquileres vacacionales en Nosara, Guanacaste. Anuncios, huéspedes, limpieza y marketing.",
+    title: "Administración de Propiedades en Costa Rica | Hostmate",
+    description: "Administración de Airbnb y alquileres vacacionales en todo Costa Rica. Anuncios, huéspedes, limpieza y marketing.",
     images: ["https://hostmatecostarica.com/images/og-image.jpg"],
   },
 };

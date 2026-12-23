@@ -92,23 +92,11 @@ html {
   display: none;
 }
 
-.hero-line {
-  display: block;
-  overflow: clip;
-  /* room for descenders inside the mask */
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
-}
-
-.hero-line > span {
-  display: block;
-}
-
 @keyframes door-left { to { translate: -100% 0; } }
 @keyframes door-right { to { translate: 100% 0; } }
 @keyframes word-in { from { opacity: 0; translate: 0 12px; } }
 @keyframes mate-in { from { opacity: 0; translate: 48px 0; } }
-@keyframes line-up { from { translate: 0 105%; } }
+@keyframes out-of-mist { from { opacity: 0; filter: blur(18px); } }
 @keyframes settle { from { scale: 1.06; } }
 
 /* Intro: word forms 0-1.1s, holds, doors open 1.5-2.4s, hero settles by ~3s */
@@ -162,8 +150,8 @@ html {
   animation: settle calc(var(--entrance-dur) + 0.3s) var(--ease-out-expo) calc(var(--entrance-start) - 0.1s) both;
 }
 
-:is(.intro, .enter) .hero-line > span {
-  animation: line-up var(--entrance-dur) var(--ease-out-expo) calc(var(--entrance-start) + var(--i, 0) * var(--stagger)) both;
+:is(.intro, .enter) .hero-mist {
+  animation: out-of-mist 1.5s cubic-bezier(0.35, 0.05, 0.1, 1) calc(var(--entrance-start) + var(--i, 0) * 0.18s) both;
 }
 
 :is(.intro, .enter) .hero-rise {
@@ -214,6 +202,214 @@ html {
       animation-range: entry 0% entry 80%;
     }
   }
+}
+
+/* ===== Navigation bar (Navigation.tsx) =====
+   data-clear: see-through over the hero. data-folded: only the "hm" badge is left. */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 4rem;
+  margin-inline: auto;
+  padding-inline: 0.75rem;
+  overflow: clip;
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.97);
+  box-shadow: 0 8px 30px rgb(26 26 46 / 0.08);
+  transition: width 0.7s var(--ease-out-expo), height 0.7s var(--ease-out-expo),
+    background-color 0.4s, box-shadow 0.4s, color 0.4s;
+}
+
+.nav-bar[data-clear='true'] {
+  background: transparent;
+  box-shadow: none;
+  color: white;
+}
+
+.nav-bar[data-folded='true'] {
+  width: 5.25rem;
+  height: 3.25rem;
+}
+
+/* Faded rather than hidden, so the links stay reachable by keyboard (focus unfolds the bar) */
+.nav-side {
+  transition: opacity 0.3s;
+}
+
+.nav-bar[data-folded='true'] .nav-side {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* "ost" and "ate" tuck away, leaving the hm of the logo */
+.nav-tuck {
+  display: inline-grid;
+  grid-template-columns: 1fr;
+  vertical-align: bottom;
+  transition: grid-template-columns 0.7s var(--ease-out-expo), opacity 0.4s;
+}
+
+.nav-tuck > span {
+  min-width: 0;
+  overflow: clip;
+}
+
+.nav-bar[data-folded='true'] .nav-tuck {
+  grid-template-columns: 0fr;
+  opacity: 0;
+}
+
+/* The option you point at gets a soft cloud behind it, the others drift back */
+.nav-link {
+  isolation: isolate;
+  transition: opacity 0.6s var(--ease-out-expo);
+}
+
+.nav-link::before {
+  content: '';
+  position: absolute;
+  inset: 0.0625rem 0;
+  z-index: -1;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0;
+  scale: 0.75;
+  filter: blur(10px);
+  transition: opacity 0.6s, scale 0.6s, filter 0.6s;
+  transition-timing-function: var(--ease-out-expo);
+}
+
+@media (hover: hover) {
+  .nav-link:hover::before {
+    opacity: 0.12;
+    scale: 1;
+    filter: blur(0);
+  }
+
+  /* Stronger over the film, where white foam and clouds would swallow it */
+  .nav-bar[data-clear='true'] .nav-link:hover::before {
+    opacity: 0.26;
+  }
+
+  .nav-bar:has(.nav-link:hover) .nav-link:not(:hover) {
+    opacity: 0.7;
+  }
+}
+
+/* Folding drops the letters out one by one, unfolding rolls them back in */
+.roll {
+  display: flex;
+  overflow: clip;
+  white-space: pre;
+  line-height: 1.5;
+}
+
+.roll > span {
+  transition: translate 0.5s var(--ease-out-expo) calc(var(--i) * 16ms);
+}
+
+.nav-bar[data-folded='true'] .roll > span {
+  translate: 0 1.5em;
+  transition-duration: 0.3s;
+}
+
+@keyframes roll-in { from { translate: 0 1.5em; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-bar[data-folded='false'] .roll > span {
+    animation: roll-in 0.6s var(--ease-out-expo) calc(var(--entrance-start, 0s) + 0.18s + var(--i) * 16ms) backwards;
+  }
+}
+
+/* ===== Property shelf (Properties.tsx) =====
+   One value drives the whole look: --mist 1 = narrow, hazy, name only; 0 = open and clear.
+   Text sits in fixed-width blocks, so nothing rewraps while the widths move. */
+@property --mist {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.door-photo {
+  filter: blur(calc(var(--mist) * 5px)) saturate(calc(1 - var(--mist) * 0.35));
+  scale: calc(1.01 + var(--mist) * 0.07);
+}
+
+.door-mist {
+  opacity: var(--mist);
+  background: linear-gradient(to bottom, rgb(248 250 252 / 0.62), rgb(248 250 252 / 0.22) 55%, transparent 85%);
+  pointer-events: none;
+}
+
+/* Lighter while misty, so closed doors read as haze rather than shadow */
+.door-shade {
+  opacity: calc(1 - var(--mist) * 0.4);
+}
+
+.door-label {
+  opacity: var(--mist);
+}
+
+.door-details {
+  opacity: calc(1 - var(--mist) * 1.5);
+  filter: blur(calc(var(--mist) * 8px));
+  translate: 0 calc(var(--mist) * 14px);
+}
+
+@media (width >= 64rem) {
+  .door {
+    --mist: 1;
+    --cloud: cubic-bezier(0.35, 0.05, 0.1, 1);
+    flex: 1 1 0;
+    min-width: 0;
+    transition: flex-grow 1.3s var(--cloud), --mist 1.3s var(--cloud), opacity 0.8s var(--cloud),
+      margin 1.3s var(--cloud), visibility 1.3s;
+  }
+
+  .door[data-open='true'] {
+    --mist: 0;
+    flex-grow: 4;
+  }
+
+  /* visibility keeps closed details out of the tab order */
+  .door-details {
+    visibility: hidden;
+    transition: visibility 0.6s;
+  }
+
+  .door[data-open='true'] .door-details {
+    visibility: inherit;
+  }
+
+  /* Filtered out: the door closes to nothing (the margin cancels its gap) */
+  .door[data-hidden='true'] {
+    flex-grow: 0;
+    margin-inline-end: -0.75rem;
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (width < 64rem) {
+  .door[data-hidden='true'] {
+    display: none;
+  }
+
+  /* No hover on phones: each card clears as it is swiped to the middle */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      .door {
+        animation: mist-clear linear both;
+        animation-timeline: view(inline);
+      }
+    }
+  }
+}
+
+@keyframes mist-clear {
+  0%, 100% { --mist: 1; }
+  30%, 70% { --mist: 0; }
 }
 
 /* Accessibility: Visible focus indicators (WCAG 2.4.7) */
