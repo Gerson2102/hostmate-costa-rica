@@ -2,9 +2,8 @@
 
 import { useState, useEffect, useRef, type CSSProperties } from 'react';
 import { Menu, X } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '@/lib/LanguageContext';
-import { usePrefersReducedMotion } from '@/lib/useIsMobile';
+import { CALENDLY_URL } from '@/lib/calendly';
 import { LanguageSwitcher } from './LanguageSwitcher';
 
 // All navigable section IDs in page order (kept full for IntersectionObserver)
@@ -17,9 +16,6 @@ const SECTION_IDS = [
   'agendar',
   'trabaja-con-nosotros',
 ];
-
-const CALENDLY = 'https://calendly.com/hostmatecostarica-info/30min';
-const EASE = [0.19, 1, 0.22, 1] as const;
 
 // Letters that roll away one by one as the bar folds (.roll in globals.css). The link carries the name for screen readers.
 function Roll({ text }: { text: string }) {
@@ -35,7 +31,6 @@ function Roll({ text }: { text: string }) {
 /** See-through over the hero. Scrolling down folds it into an "hm" badge; scrolling up, pointing or tabbing to it unfolds it. */
 export function Navigation() {
   const { t } = useLanguage();
-  const reduceMotion = usePrefersReducedMotion();
   const [atTop, setAtTop] = useState(true);
   const [folded, setFolded] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -54,10 +49,8 @@ export function Navigation() {
 
   useEffect(() => {
     let lastY = window.scrollY;
-    let ticking = false;
 
     const update = () => {
-      ticking = false;
       const y = window.scrollY;
       setAtTop(y < 40);
       if (y < 120) setFolded(false);
@@ -66,14 +59,9 @@ export function Navigation() {
       if (y >= 120 && !isScrollingToSection.current) setFolded(y > lastY);
       lastY = y;
     };
-    const handleScroll = () => {
-      if (!ticking) requestAnimationFrame(update);
-      ticking = true;
-    };
-
     update();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
   }, []);
 
   // Active section tracking via IntersectionObserver
@@ -181,7 +169,7 @@ export function Navigation() {
           <div className="nav-side flex-1 basis-0 min-w-0 overflow-clip p-1 flex items-center justify-end">
             <div className="hidden xl:flex mr-auto ml-3">{navLinks.slice(3).map(renderLink)}</div>
             <a
-              href={CALENDLY}
+              href={CALENDLY_URL}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={t.nav.bookConsultation}
@@ -209,44 +197,35 @@ export function Navigation() {
         </div>
       </div>
 
-      {/* Phone and tablet menu: a full-screen panel that slides down behind the bar */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            data-lenis-prevent
-            className="xl:hidden fixed inset-0 overflow-y-auto bg-foreground text-white pointer-events-auto px-6 sm:px-10 pt-28 pb-10 flex flex-col justify-between gap-8"
-            initial={{ clipPath: 'inset(0% 0% 100% 0%)' }}
-            animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
-            exit={{ clipPath: 'inset(0% 0% 100% 0%)' }}
-            transition={{ duration: reduceMotion ? 0 : 0.7, ease: EASE }}
-          >
-            <div>
-              {navLinks.map((link, i) => (
-                <motion.a
-                  key={link.href}
-                  href={link.href}
-                  onClick={handleNavClick}
-                  initial={{ opacity: 0, y: 28 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: reduceMotion ? 0 : 0.15 + i * 0.05, duration: reduceMotion ? 0 : 0.6, ease: EASE }}
-                  className="block py-3.5 border-b border-white/15 text-3xl sm:text-4xl font-semibold tracking-tight"
-                >
-                  {link.label}
-                </motion.a>
-              ))}
-            </div>
+      {/* Phone and tablet menu: a full-screen panel that slides down behind the bar (.nav-menu in globals.css) */}
+      <div
+        data-lenis-prevent
+        data-open={menuOpen}
+        className="nav-menu xl:hidden fixed inset-0 overflow-y-auto bg-foreground text-white pointer-events-auto px-6 sm:px-10 pt-28 pb-10 flex flex-col justify-between gap-8"
+      >
+        <div>
+          {navLinks.map((link, i) => (
             <a
-              href={CALENDLY}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMenuOpen(false)}
-              className="block bg-primary-dark text-white px-6 py-4 rounded-full text-lg font-semibold text-center"
+              key={link.href}
+              href={link.href}
+              onClick={handleNavClick}
+              style={{ '--i': i } as CSSProperties}
+              className="nav-menu-link block py-3.5 border-b border-white/15 text-3xl sm:text-4xl font-semibold tracking-tight"
             >
-              {t.nav.bookConsultation}
+              {link.label}
             </a>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          ))}
+        </div>
+        <a
+          href={CALENDLY_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => setMenuOpen(false)}
+          className="block bg-primary-dark text-white px-6 py-4 rounded-full text-lg font-semibold text-center"
+        >
+          {t.nav.bookConsultation}
+        </a>
+      </div>
     </nav>
   );
 }

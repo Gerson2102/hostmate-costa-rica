@@ -4,6 +4,7 @@ import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Users, Clock, ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '@/lib/LanguageContext';
+import { CALENDLY_URL } from '@/lib/calendly';
 import { useIsMobile } from '@/lib/useIsMobile';
 
 export function About() {
@@ -118,7 +119,7 @@ export function About() {
                     </p>
                   </div>
                   <a
-                    href="https://calendly.com/hostmatecostarica-info/30min"
+                    href={CALENDLY_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={t.a11y.bookOnCalendly}

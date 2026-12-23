@@ -2,6 +2,7 @@
 
 import { Phone, Mail, Instagram, MapPin } from 'lucide-react';
 import { useLanguage } from '@/lib/LanguageContext';
+import { CALENDLY_URL } from '@/lib/calendly';
 
 // Removed Framer Motion from Footer for performance
 // Footer animations provide minimal UX value but add to bundle size and CPU usage
@@ -38,7 +39,7 @@ export function Footer() {
     { label: t.footer.links.services, href: `${home}#servicios` },
     { label: t.footer.links.properties, href: `${home}#propiedades` },
     { label: t.footer.links.marketStudy, href: t.marketStudy.path },
-    { label: t.footer.links.booking, href: 'https://calendly.com/hostmatecostarica-info/30min', highlight: true, external: true },
+    { label: t.footer.links.booking, href: CALENDLY_URL, highlight: true, external: true },
   ];
 
   return (

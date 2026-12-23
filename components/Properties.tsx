@@ -1,10 +1,8 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, ChevronLeft, ChevronRight, MapPin, Star } from 'lucide-react';
 import { useLanguage } from '@/lib/LanguageContext';
-import { usePrefersReducedMotion } from '@/lib/useIsMobile';
 import {
   properties,
   Property,
@@ -23,14 +21,16 @@ function Door({ property, open, hidden, onOpen }: {
   onOpen: () => void;
 }) {
   const { language, t } = useLanguage();
-  const reduceMotion = usePrefersReducedMotion();
   const [photo, setPhoto] = useState(0);
+  const [touched, setTouched] = useState(false);
   const hoverTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const { images, features } = property;
   const name = property.name[language];
   const location = property.location[language];
-  const step = (by: number) => setPhoto((n) => (n + by + images.length) % images.length);
+  const wrap = (n: number) => (n + images.length) % images.length;
+  // Once someone reaches for this door, the photos on either side load too, so the arrows never wait
+  const mounted = (n: number) => n === photo || (touched && (n === wrap(photo + 1) || n === wrap(photo - 1)));
   const facts = [
     [features?.bedrooms, t.properties.bedrooms],
     [features?.bathrooms, features?.bathrooms === 1 ? t.properties.bathroom : t.properties.bathrooms],
@@ -44,29 +44,32 @@ function Door({ property, open, hidden, onOpen }: {
       className="door group relative shrink-0 w-[82%] max-w-sm snap-center overflow-clip rounded-3xl bg-foreground text-white lg:w-auto lg:max-w-none"
       data-open={open}
       data-hidden={hidden}
-      // A short pause before opening, so sweeping the mouse across doesn't set every door off
+      onFocus={() => setTouched(true)}
       onPointerEnter={(e) => {
-        if (e.pointerType === 'mouse') hoverTimer.current = setTimeout(onOpen, 80);
+        if (e.pointerType !== 'mouse') return setTouched(true);
+        // A short pause before opening, so sweeping the mouse across doesn't set every door off
+        hoverTimer.current = setTimeout(() => {
+          setTouched(true);
+          onOpen();
+        }, 80);
       }}
       onPointerLeave={() => clearTimeout(hoverTimer.current)}
     >
       <div className="door-photo absolute inset-y-0 left-1/2 -translate-x-1/2 w-full lg:w-[max(100%,46rem)]">
-        <AnimatePresence initial={false}>
-          <motion.img
-            key={photo}
-            src={images[photo]}
-            alt={`${name} - ${t.a11y.vacationRentalIn} ${location} (${photo + 1} ${t.a11y.of} ${images.length})`}
+        {images.map((src, n) => mounted(n) && (
+          // eslint-disable-next-line @next/next/no-img-element -- static export serves these files as they are
+          <img
+            key={src}
+            src={src}
+            alt={`${name} - ${t.a11y.vacationRentalIn} ${location} (${n + 1} ${t.a11y.of} ${images.length})`}
+            aria-hidden={n !== photo}
             width={1200}
             height={800}
             loading="lazy"
             decoding="async"
-            className="absolute inset-0 w-full h-full object-cover"
-            initial={{ opacity: 0, filter: 'blur(16px)' }}
-            animate={{ opacity: 1, filter: 'blur(0px)' }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: reduceMotion ? 0 : 0.9, ease: [0.4, 0, 0.2, 1] }}
+            className={`absolute inset-0 w-full h-full object-cover transition-[opacity,filter] duration-900 ease-in-out ${n === photo ? '' : 'opacity-0 blur-lg'}`}
           />
-        </AnimatePresence>
+        ))}
       </div>
       <div className="door-shade absolute inset-0 bg-[linear-gradient(to_top,rgb(8_22_28/0.88),rgb(8_22_28/0.6)_28%,rgb(8_22_28/0.28)_46%,transparent_62%)]" />
       <div className="door-mist absolute inset-0" />
@@ -88,10 +91,10 @@ function Door({ property, open, hidden, onOpen }: {
         <div className="flex items-center gap-2 min-h-11">
           {images.length > 1 && (
             <>
-              <button type="button" onClick={() => step(-1)} className={arrow} aria-label={`${t.a11y.previousImage} ${name}`}>
+              <button type="button" onClick={() => setPhoto(wrap(photo - 1))} className={arrow} aria-label={`${t.a11y.previousImage} ${name}`}>
                 <ChevronLeft className="w-5 h-5" aria-hidden="true" />
               </button>
-              <button type="button" onClick={() => step(1)} className={arrow} aria-label={`${t.a11y.nextImage} ${name}`}>
+              <button type="button" onClick={() => setPhoto(wrap(photo + 1))} className={arrow} aria-label={`${t.a11y.nextImage} ${name}`}>
                 <ChevronRight className="w-5 h-5" aria-hidden="true" />
               </button>
               <span className="ml-1 text-sm font-medium tabular-nums rounded-full bg-[rgb(8_22_28/0.6)] px-3 py-1" aria-hidden="true">
@@ -146,12 +149,12 @@ export function Properties() {
   const [openId, setOpenId] = useState(properties[0].id);
   const shelf = useRef<HTMLUListElement>(null);
 
-  const matches = (p: Property, type = filter) => type === 'all' || p.accommodationType === type;
+  const matches = (p: Property) => filter === 'all' || p.accommodationType === filter;
+  // The chosen door, or the first one left when the filter hides it
+  const open = properties.find((p) => p.id === openId && matches(p)) ?? properties.find(matches);
 
   const applyFilter = (type: AccommodationType | 'all') => {
     setFilter(type);
-    const current = properties.find((p) => p.id === openId);
-    if (!current || !matches(current, type)) setOpenId(properties.find((p) => matches(p, type))!.id);
     shelf.current?.scrollTo({ left: 0 });
   };
 
@@ -192,7 +195,7 @@ export function Properties() {
             <Door
               key={property.id}
               property={property}
-              open={openId === property.id}
+              open={property === open}
               hidden={!matches(property)}
               onOpen={() => setOpenId(property.id)}
             />

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Calendar } from 'lucide-react';
 import { useLanguage } from '@/lib/LanguageContext';
+import { CALENDLY_URL } from '@/lib/calendly';
 import { useIsMobile } from '@/lib/useIsMobile';
 
 // Type extension for Navigator with connection API
@@ -123,7 +124,7 @@ export function Hero() {
           {t.hero.subtitle}
         </p>
         <a
-          href="https://calendly.com/hostmatecostarica-info/30min"
+          href={CALENDLY_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="hero-mist group mt-8 inline-flex items-center gap-3 whitespace-nowrap bg-primary-dark text-white pl-6 pr-2 py-2 rounded-full font-semibold text-base lg:text-lg transition-[background-color,scale] duration-300 hover:bg-[#A93A30] active:scale-[0.98]"
