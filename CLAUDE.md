@@ -15,7 +15,7 @@ Add `className="reveal"` (CSS scroll-driven animation in `globals.css`) for sect
 Do NOT use framer-motion `initial={{ opacity: 0 }}` + `whileInView`: it ships content hidden until JS hydrates.
 `.reveal` tracks the nearest scroll container, so its section must not be `overflow-hidden` (use `overflow-clip`).
 
-Hero entrance: an inline script in `app/layout.tsx` puts `intro` (first home visit of the session: "host" + "mate" doors, ~3s) or `enter` (later visits, ~1s) on `<html>` before first paint and removes it at 3.3s (keep that above the longest animation). All timing lives in `globals.css` (`--entrance-start`, `--entrance-dur`, `--stagger`, per-element `--i`). With no class (reduced motion, no JS) nothing animates.
+Hero entrance: an inline script in `app/layout.tsx` puts `intro` (first home visit of the session: "host" + "mate" doors, ~3s) or `enter` (later visits, ~1s) on `<html>` before first paint and removes it at 4s (keep that above the longest animation). All timing lives in `globals.css` (`--entrance-start`, `--entrance-dur`, `--stagger`, per-element `--i`). With no class (reduced motion, no JS) nothing animates.
 
 ### Internationalization
 The route sets the language: `/` = English, `/es/` = Spanish (`<HomePage language="es" />`).

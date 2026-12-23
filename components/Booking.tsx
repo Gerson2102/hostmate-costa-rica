@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { Check, Calendar, ArrowRight, MessageCircle, Mail } from 'lucide-react';
 import { useLanguage } from '@/lib/LanguageContext';
+import { CALENDLY_URL } from '@/lib/calendly';
 
 export function Booking() {
   const { t } = useLanguage();
@@ -35,7 +36,7 @@ export function Booking() {
 
         {/* CTA Button */}
         <motion.a
-          href="https://calendly.com/hostmatecostarica-info/30min"
+          href={CALENDLY_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="reveal group inline-flex items-center gap-3 bg-primary-dark hover:bg-primary text-white px-8 sm:px-10 py-4 sm:py-5 rounded-full font-semibold text-lg sm:text-xl transition-colors duration-300"

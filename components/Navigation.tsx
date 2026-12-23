@@ -1,9 +1,9 @@
 'use client';
 
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useRef, type CSSProperties } from 'react';
 import { Menu, X } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '@/lib/LanguageContext';
+import { CALENDLY_URL } from '@/lib/calendly';
 import { LanguageSwitcher } from './LanguageSwitcher';
 
 // All navigable section IDs in page order (kept full for IntersectionObserver)
@@ -17,15 +17,25 @@ const SECTION_IDS = [
   'trabaja-con-nosotros',
 ];
 
+// Letters that roll away one by one as the bar folds (.roll in globals.css). The link carries the name for screen readers.
+function Roll({ text }: { text: string }) {
+  return (
+    <span className="roll" aria-hidden="true">
+      {[...text].map((letter, i) => (
+        <span key={i} style={{ '--i': i } as CSSProperties}>{letter}</span>
+      ))}
+    </span>
+  );
+}
+
+/** See-through over the hero. Scrolling down folds it into an "hm" badge; scrolling up, pointing or tabbing to it unfolds it. */
 export function Navigation() {
   const { t } = useLanguage();
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
+  const [atTop, setAtTop] = useState(true);
+  const [folded, setFolded] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
-  const [hidden, setHidden] = useState(false);
   const visibleSections = useRef(new Set<string>());
-  const lastScrollY = useRef(0);
   const isScrollingToSection = useRef(false);
 
   const navLinks = [
@@ -37,43 +47,21 @@ export function Navigation() {
     { label: t.nav.contact, href: '#agendar' },
   ];
 
-  // Animate in on mount
   useEffect(() => {
-    const timer = setTimeout(() => setIsVisible(true), 100);
-    return () => clearTimeout(timer);
-  }, []);
+    let lastY = window.scrollY;
 
-  // Scroll handler: detect scrolled state + direction
-  useEffect(() => {
-    let ticking = false;
-
-    const handleScroll = () => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          const currentY = window.scrollY;
-          setScrolled(currentY > 50);
-
-          if (!isScrollingToSection.current) {
-            if (currentY > 300) {
-              if (currentY - lastScrollY.current > 5) {
-                setHidden(true);
-              } else if (lastScrollY.current - currentY > 5) {
-                setHidden(false);
-              }
-            } else {
-              setHidden(false);
-            }
-          }
-
-          lastScrollY.current = currentY;
-          ticking = false;
-        });
-        ticking = true;
-      }
+    const update = () => {
+      const y = window.scrollY;
+      setAtTop(y < 40);
+      if (y < 120) setFolded(false);
+      // lastY only moves on a real change of position, so slow scrolling still adds up
+      if (Math.abs(y - lastY) < 6) return;
+      if (y >= 120 && !isScrollingToSection.current) setFolded(y > lastY);
+      lastY = y;
     };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
   }, []);
 
   // Active section tracking via IntersectionObserver
@@ -101,196 +89,143 @@ export function Navigation() {
     return () => observer.disconnect();
   }, []);
 
-  // Lock body scroll when mobile menu is open
+  // While the menu covers the page: no scrolling behind it, and Escape closes it
   useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
       document.body.style.overflow = '';
-    }
-    return () => { document.body.style.overflow = ''; };
-  }, [mobileOpen]);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [menuOpen]);
 
-  const closeMobileMenu = useCallback(() => {
-    setMobileOpen(false);
-  }, []);
-
-  // Temporarily disable hide-on-scroll when a nav link is clicked
-  const handleNavClick = useCallback(() => {
+  // Stay unfolded while the page glides to the chosen section
+  const handleNavClick = () => {
     isScrollingToSection.current = true;
-    setHidden(false);
+    setFolded(false);
+    setMenuOpen(false);
     setTimeout(() => {
       isScrollingToSection.current = false;
     }, 1200);
-  }, []);
+  };
 
-  const shouldHide = hidden && !mobileOpen;
+  const renderLink = (link: (typeof navLinks)[number]) => (
+    <a
+      key={link.href}
+      href={link.href}
+      onClick={handleNavClick}
+      aria-label={link.label}
+      className="nav-link relative px-3 py-2 text-sm font-medium whitespace-nowrap"
+    >
+      <Roll text={link.label} />
+      <span
+        className={`absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-primary transition-[opacity,scale] duration-300 ${
+          activeSection === link.href.slice(1) ? 'opacity-100 scale-100' : 'opacity-0 scale-0'
+        }`}
+      />
+    </a>
+  );
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 py-4 transition-transform duration-300 ease-out ${
-        isVisible ? (shouldHide ? '-translate-y-full' : 'translate-y-0') : '-translate-y-full'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav className="fixed inset-x-0 top-0 z-50 py-4 pointer-events-none">
+      <div className="hero-rise relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
-          className={`flex items-center justify-between rounded-2xl px-4 lg:px-6 py-3 transition-[background-color,backdrop-filter,box-shadow,border-color] duration-300 ${
-            scrolled
-              ? 'bg-white/90 backdrop-blur-xl shadow-lg shadow-black/[0.04] border border-black/[0.06]'
-              : 'bg-white/70 backdrop-blur-md border border-white/60'
-          }`}
+          className="nav-bar pointer-events-auto"
+          data-clear={atTop || menuOpen}
+          data-folded={folded && !menuOpen}
+          onPointerEnter={(e) => {
+            if (e.pointerType === 'mouse') setFolded(false);
+          }}
+          onFocus={(e) => {
+            if (e.target.matches(':focus-visible')) setFolded(false);
+          }}
         >
-          {/* Logo */}
-          <a href="#" className="flex items-center flex-shrink-0">
-            <span className="text-xl font-bold text-foreground tracking-tight">
-              host<span className="text-primary">mate</span>
-            </span>
-          </a>
-
-          {/* Desktop Links */}
-          <div className="hidden xl:flex items-center gap-1">
-            {navLinks.map((link) => {
-              const isActive = activeSection === link.href.slice(1);
-              return (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={handleNavClick}
-                  className={`relative px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors duration-200 ${
-                    isActive ? 'text-foreground' : 'text-muted hover:text-foreground'
-                  }`}
-                >
-                  {link.label}
-                  <span
-                    className={`absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-primary transition-all duration-300 ${
-                      isActive ? 'opacity-100 scale-100' : 'opacity-0 scale-0'
-                    }`}
-                  />
-                </a>
-              );
-            })}
-
-            {/* Separator */}
-            <div className="w-px h-4 bg-black/10 mx-2" />
-
+          <div className="nav-side flex-1 basis-0 min-w-0 overflow-clip p-1 flex items-center">
             <LanguageSwitcher />
-
-            <a
-              href="https://calendly.com/hostmatecostarica-info/30min"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-primary-dark hover:bg-primary text-white px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors duration-200 ml-2"
-            >
-              {t.nav.bookConsultation}
-            </a>
+            <div className="hidden xl:flex ml-auto mr-3">{navLinks.slice(0, 3).map(renderLink)}</div>
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="xl:hidden flex items-center gap-3">
-            <LanguageSwitcher />
-            <button
-              className="text-foreground p-2 -mr-2"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label={mobileOpen ? t.a11y.closeMenu : t.a11y.openMenu}
-              aria-expanded={mobileOpen}
+          <a
+            href="#"
+            aria-label="Hostmate"
+            className="shrink-0 px-1 text-xl font-bold tracking-tight"
+            onClick={(e) => {
+              // Touch has no hover: the first tap on the badge unfolds it
+              if (folded) {
+                e.preventDefault();
+                setFolded(false);
+              }
+            }}
+          >
+            h<span className="nav-tuck"><span>ost</span></span>
+            {/* Coral is unreadable over the film, so the logo is all white there */}
+            <span className={`transition-colors duration-300 ${atTop && !menuOpen ? '' : 'text-primary'}`}>m<span className="nav-tuck"><span>ate</span></span></span>
+          </a>
+
+          <div className="nav-side flex-1 basis-0 min-w-0 overflow-clip p-1 flex items-center justify-end">
+            <div className="hidden xl:flex mr-auto ml-3">{navLinks.slice(3).map(renderLink)}</div>
+            <a
+              href={CALENDLY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t.nav.bookConsultation}
+              className="hidden xl:block shrink-0 bg-primary-dark hover:bg-[#A93A30] text-white px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors duration-300"
             >
-              <div className="relative w-6 h-6">
-                <Menu
-                  className={`w-6 h-6 absolute inset-0 transition-all duration-200 ${
-                    mobileOpen ? 'opacity-0 rotate-90 scale-75' : 'opacity-100 rotate-0 scale-100'
-                  }`}
-                  aria-hidden="true"
-                />
-                <X
-                  className={`w-6 h-6 absolute inset-0 transition-all duration-200 ${
-                    mobileOpen ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 -rotate-90 scale-75'
-                  }`}
-                  aria-hidden="true"
-                />
-              </div>
+              <Roll text={t.nav.bookConsultation} />
+            </a>
+            <button
+              type="button"
+              className="xl:hidden shrink-0 grid place-items-center w-11 h-11 -mr-1"
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label={menuOpen ? t.a11y.closeMenu : t.a11y.openMenu}
+              aria-expanded={menuOpen}
+            >
+              <Menu
+                className={`col-start-1 row-start-1 w-6 h-6 transition-[opacity,rotate,scale] duration-300 ${menuOpen ? 'opacity-0 rotate-90 scale-75' : ''}`}
+                aria-hidden="true"
+              />
+              <X
+                className={`col-start-1 row-start-1 w-6 h-6 transition-[opacity,rotate,scale] duration-300 ${menuOpen ? '' : 'opacity-0 -rotate-90 scale-75'}`}
+                aria-hidden="true"
+              />
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Menu Backdrop */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            className="xl:hidden fixed inset-0 bg-black/40 z-[-1]"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            onClick={closeMobileMenu}
-            aria-hidden="true"
-          />
-        )}
-      </AnimatePresence>
-
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            className="xl:hidden mt-2 mx-4"
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2, ease: [0.19, 1, 0.22, 1] }}
-          >
-            <div className="bg-white/95 backdrop-blur-xl border border-black/[0.06] rounded-2xl shadow-xl overflow-hidden">
-              <div className="p-6 space-y-1">
-                {navLinks.map((link, index) => {
-                  const isActive = activeSection === link.href.slice(1);
-                  return (
-                    <motion.a
-                      key={link.href}
-                      href={link.href}
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{
-                        delay: index * 0.05,
-                        duration: 0.3,
-                        ease: [0.19, 1, 0.22, 1],
-                      }}
-                      className={`block font-medium py-3 px-3 rounded-xl transition-colors ${
-                        isActive
-                          ? 'text-foreground bg-black/[0.03]'
-                          : 'text-muted hover:text-foreground hover:bg-black/[0.03]'
-                      }`}
-                      onClick={() => { handleNavClick(); closeMobileMenu(); }}
-                    >
-                      <span className="flex items-center gap-3">
-                        {isActive && (
-                          <span className="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" />
-                        )}
-                        {link.label}
-                      </span>
-                    </motion.a>
-                  );
-                })}
-
-                <motion.a
-                  href="https://calendly.com/hostmatecostarica-info/30min"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{
-                    delay: navLinks.length * 0.05,
-                    duration: 0.3,
-                    ease: [0.19, 1, 0.22, 1],
-                  }}
-                  className="block bg-primary-dark text-white px-6 py-3 rounded-full font-medium text-center mt-3"
-                  onClick={closeMobileMenu}
-                >
-                  {t.nav.bookConsultation}
-                </motion.a>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Phone and tablet menu: a full-screen panel that slides down behind the bar (.nav-menu in globals.css) */}
+      <div
+        data-lenis-prevent
+        data-open={menuOpen}
+        className="nav-menu xl:hidden fixed inset-0 overflow-y-auto bg-foreground text-white pointer-events-auto px-6 sm:px-10 pt-28 pb-10 flex flex-col justify-between gap-8"
+      >
+        <div>
+          {navLinks.map((link, i) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={handleNavClick}
+              style={{ '--i': i } as CSSProperties}
+              className="nav-menu-link block py-3.5 border-b border-white/15 text-3xl sm:text-4xl font-semibold tracking-tight"
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+        <a
+          href={CALENDLY_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => setMenuOpen(false)}
+          className="block bg-primary-dark text-white px-6 py-4 rounded-full text-lg font-semibold text-center"
+        >
+          {t.nav.bookConsultation}
+        </a>
+      </div>
     </nav>
   );
 }

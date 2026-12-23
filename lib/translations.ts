@@ -5,7 +5,6 @@ export const translations = {
     // Navigation
     nav: {
       about: 'About',
-      team: 'Team',
       services: 'Services',
       properties: 'Properties',
       testimonials: 'Testimonials',
@@ -19,17 +18,14 @@ export const translations = {
     // Screen reader labels
     a11y: {
       skipToContent: 'Skip to main content',
-      scrollToAbout: 'Scroll to About section',
       openMenu: 'Open menu',
       closeMenu: 'Close menu',
       languageSelection: 'Language selection',
       bookOnCalendly: 'Book a free consultation on Calendly',
       previousImage: 'Previous image of',
       nextImage: 'Next image of',
-      viewImage: 'View image',
       of: 'of',
       vacationRentalIn: 'vacation rental in',
-      propertyNavigation: 'Property navigation',
       viewProperty: 'View property',
     },
 
@@ -37,26 +33,15 @@ export const translations = {
     hero: {
       headline1: 'Your Property,',
       headline2: 'Our Passion',
-      subtitle: 'Professional property management for Airbnb. Maximize your revenue without the hassle.',
+      subtitle: 'Professional Airbnb property management across Costa Rica. Maximize your revenue without the hassle.',
       cta: 'Book Your Free Consultation',
-      card: {
-        yourProperty: 'Your Property',
-        location: 'Guanacaste, Costa Rica',
-        occupancy: 'Occupancy',
-        rating: 'Rating',
-        income: 'Income',
-        managedBy: 'Managed by Hostmate',
-        superhost: 'Superhost',
-        support: 'Support',
-      },
-      scrollMore: 'Discover more',
     },
 
     // About Section
     about: {
       headline1: 'Your Trusted',
       headline2: 'Partner',
-      paragraph1: 'We are a company dedicated to property management for Airbnb. Our main goal is to provide real estate investors and independent owners the opportunity to',
+      paragraph1: 'We are a company dedicated to property management for Airbnb throughout Costa Rica. Our main goal is to provide real estate investors and independent owners the opportunity to',
       paragraph1Highlight: 'generate profitability',
       paragraph1End: 'with their investments.',
       paragraph2: 'At Hostmate, we provide you with the best co-host for your properties, advise you on how to become a',
@@ -77,13 +62,12 @@ export const translations = {
 
     // Team Section
     team: {
-      headline: 'Know the',
-      headlineHighlight: 'Team',
+      headline: 'The Person Behind',
+      headlineHighlight: 'Hostmate',
       vanessa: {
-        name: 'Vanessa',
         role: 'Founder',
-        greeting: 'Hello, my name is Vanessa.',
-        bio: 'Based in Costa Rica, with a strong connection to Guanacaste, I am inspired by the region\'s lifestyle and culture.\n\nMy professional background includes systems configuration, finance, and customer experience. I personally manage your listings to ensure operational efficiency, high quality, and profit improvement.\n\nFor me, every property is more than an asset—it is an opportunity to blend strategy, creativity, and genuine hospitality into meaningful guest experiences, creating value and purpose for you, your guests, and Hostmate.',
+        greeting: 'Hello, I’m Vanessa.',
+        bio: 'I’m based in Costa Rica, a country I love for its beautiful places, diversity, and unique experiences.\n\nI’ve always believed that a great stay is about more than just a beautiful property. It’s about the little details, making people feel welcome, and creating experiences worth remembering.\n\nThat’s what inspired me to create Hostmate. I enjoy working closely with property owners, taking care of the details, and finding ways to make each property reach its full potential.\n\nI’m also passionate about responsible tourism and finding ways to create value while being mindful of the communities and environments we are part of.\n\nI’d love to hear from you. I’m always open to new ideas, connections, and opportunities to create something meaningful together.',
       },
     },
 
@@ -140,22 +124,15 @@ export const translations = {
       subtitle: 'Discover the beautiful properties we manage across Costa Rica',
       viewListing: 'View Listing',
       viewOnAirbnb: 'View on Airbnb',
-      perMonth: '/month',
       bedrooms: 'Bedrooms',
+      bathroom: 'Bathroom',
       bathrooms: 'Bathrooms',
       guests: 'Guests',
-      aboutSpace: 'About this space',
       location: 'Location',
       accommodationType: 'Accommodation Type',
-      monthlyRate: 'Monthly Rate',
       rating: 'rating',
       reviews: 'reviews',
       filterAll: 'All',
-      filterEntireHome: 'Entire Home',
-      filterApartment: 'Apartment',
-      filterCondo: 'Condominium',
-      filterPrivateRoom: 'Private Room',
-      noProperties: 'No properties found matching your criteria.',
     },
 
     // Testimonials Section
@@ -295,19 +272,12 @@ export const translations = {
       },
       rights: 'All rights reserved.',
     },
-
-    // Meta
-    meta: {
-      title: 'Property Management in Nosara & Guanacaste | Hostmate Costa Rica',
-      description: 'Airbnb & vacation rental management in Nosara, Guanacaste. We handle listings, guest communication, cleaning & marketing. Book a free consultation.',
-    },
   },
 
   es: {
     // Navigation
     nav: {
       about: 'Nosotros',
-      team: 'Equipo',
       services: 'Servicios',
       properties: 'Propiedades',
       testimonials: 'Testimonios',
@@ -321,17 +291,14 @@ export const translations = {
     // Screen reader labels
     a11y: {
       skipToContent: 'Saltar al contenido principal',
-      scrollToAbout: 'Ir a la sección Nosotros',
       openMenu: 'Abrir menú',
       closeMenu: 'Cerrar menú',
       languageSelection: 'Selección de idioma',
       bookOnCalendly: 'Agenda una consulta gratuita en Calendly',
       previousImage: 'Imagen anterior de',
       nextImage: 'Imagen siguiente de',
-      viewImage: 'Ver imagen',
       of: 'de',
       vacationRentalIn: 'alquiler vacacional en',
-      propertyNavigation: 'Navegación de propiedades',
       viewProperty: 'Ver propiedad',
     },
 
@@ -339,26 +306,15 @@ export const translations = {
     hero: {
       headline1: 'Tu Propiedad,',
       headline2: 'Nuestra Pasión',
-      subtitle: 'Administración profesional de alojamientos para Airbnb. Maximiza tu rentabilidad sin preocupaciones.',
+      subtitle: 'Administración profesional de alojamientos para Airbnb en todo Costa Rica. Maximiza tu rentabilidad sin preocupaciones.',
       cta: 'Agenda tu Consulta Gratis',
-      card: {
-        yourProperty: 'Tu Propiedad',
-        location: 'Guanacaste, Costa Rica',
-        occupancy: 'Ocupación',
-        rating: 'Rating',
-        income: 'Ingresos',
-        managedBy: 'Administrado por Hostmate',
-        superhost: 'Superhost',
-        support: 'Soporte',
-      },
-      scrollMore: 'Descubre más',
     },
 
     // About Section
     about: {
       headline1: 'Tu Socio de',
       headline2: 'Confianza',
-      paragraph1: 'Somos una empresa dedicada a la administración de alojamientos para Airbnb. Nuestro principal objetivo es brindarle a inversionistas inmobiliarios y dueños independientes la oportunidad de',
+      paragraph1: 'Somos una empresa dedicada a la administración de alojamientos para Airbnb en todo Costa Rica. Nuestro principal objetivo es brindarle a inversionistas inmobiliarios y dueños independientes la oportunidad de',
       paragraph1Highlight: 'generar rentabilidad',
       paragraph1End: 'con sus inversiones.',
       paragraph2: 'En Hostmate te brindamos el mejor co-anfitrión para tus propiedades, además te asesoramos en cómo llegar a ser un',
@@ -379,13 +335,12 @@ export const translations = {
 
     // Team Section
     team: {
-      headline: 'Conozca a Nuestro',
-      headlineHighlight: 'Equipo',
+      headline: 'La Persona Detrás de',
+      headlineHighlight: 'Hostmate',
       vanessa: {
-        name: 'Vanessa',
         role: 'Fundadora',
-        greeting: 'Hola, mi nombre es Vanessa.',
-        bio: 'Resido en Costa Rica, con una fuerte conexión con Guanacaste, me inspira el estilo de vida y la cultura de la región.\n\nMi experiencia profesional incluye configuración de sistemas, finanzas y experiencia del cliente. Gestiono personalmente sus listados para garantizar eficiencia operativa, alta calidad y mejora de rentabilidad.\n\nPara mí, cada propiedad es más que un activo—es una oportunidad de combinar estrategia, creatividad y hospitalidad genuina en experiencias significativas para los huéspedes, creando valor y propósito para usted, sus huéspedes y Hostmate.',
+        greeting: 'Hola, soy Vanessa.',
+        bio: 'Vivo en Costa Rica, un país que amo por sus hermosos lugares, su diversidad y sus experiencias únicas.\n\nSiempre he creído que una gran estadía es mucho más que una propiedad hermosa. Son los pequeños detalles, hacer que las personas se sientan bienvenidas y crear experiencias que valga la pena recordar.\n\nEso fue lo que me inspiró a crear Hostmate. Disfruto trabajar de cerca con los propietarios, encargarme de los detalles y encontrar la manera de que cada propiedad alcance su máximo potencial.\n\nTambién me apasiona el turismo responsable y encontrar formas de generar valor, siendo consciente de las comunidades y los entornos de los que formamos parte.\n\nMe encantaría que conversemos. Siempre estoy abierta a nuevas ideas, conexiones y oportunidades para crear juntos algo significativo.',
       },
     },
 
@@ -442,22 +397,15 @@ export const translations = {
       subtitle: 'Descubre las hermosas propiedades que administramos en Costa Rica',
       viewListing: 'Ver Anuncio',
       viewOnAirbnb: 'Ver en Airbnb',
-      perMonth: '/mes',
       bedrooms: 'Habitaciones',
+      bathroom: 'Baño',
       bathrooms: 'Baños',
       guests: 'Huéspedes',
-      aboutSpace: 'Sobre este espacio',
       location: 'Ubicación',
       accommodationType: 'Tipo de Alojamiento',
-      monthlyRate: 'Precio Mensual',
       rating: 'calificación',
       reviews: 'reseñas',
       filterAll: 'Todos',
-      filterEntireHome: 'Casa Completa',
-      filterApartment: 'Apartamento',
-      filterCondo: 'Condominio',
-      filterPrivateRoom: 'Habitación Privada',
-      noProperties: 'No se encontraron propiedades que coincidan con tu búsqueda.',
     },
 
     // Testimonials Section
@@ -596,12 +544,6 @@ export const translations = {
         booking: 'Agendar Consulta',
       },
       rights: 'Todos los derechos reservados.',
-    },
-
-    // Meta
-    meta: {
-      title: 'Administración de Propiedades en Nosara y Guanacaste | Hostmate Costa Rica',
-      description: 'Administración de alquileres vacacionales y Airbnb en Nosara, Guanacaste. Gestionamos listados, comunicación con huéspedes, limpieza y marketing. Agenda una consulta gratis.',
     },
   },
 } as const;

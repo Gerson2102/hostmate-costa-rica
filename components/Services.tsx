@@ -13,6 +13,7 @@ import {
   Calculator,
 } from 'lucide-react';
 import { useLanguage } from '@/lib/LanguageContext';
+import { CALENDLY_URL } from '@/lib/calendly';
 
 // Same order as t.services.items
 const serviceIcons = [
@@ -71,7 +72,7 @@ export function Services() {
 
         <div className="reveal mt-12 sm:mt-16 text-center">
           <a
-            href="https://calendly.com/hostmatecostarica-info/30min"
+            href={CALENDLY_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-3 bg-primary-dark text-white font-medium rounded-full hover:bg-primary transition-colors"

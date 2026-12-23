@@ -10,8 +10,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Property Management in Nosara & Guanacaste | Hostmate Costa Rica",
-  description: "Airbnb & vacation rental management in Nosara, Guanacaste. We handle listings, guest communication, cleaning & marketing. Book a free consultation.",
+  title: "Property Management in Costa Rica | Hostmate",
+  description: "Airbnb & vacation rental management across Costa Rica. We handle listings, guest communication, cleaning & marketing. Book a free consultation.",
   alternates: {
     canonical: "https://hostmatecostarica.com/",
     languages: {
@@ -21,8 +21,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Property Management in Nosara & Guanacaste | Hostmate Costa Rica",
-    description: "Airbnb & vacation rental management in Nosara, Guanacaste. We handle listings, guest communication, cleaning & marketing. Book a free consultation.",
+    title: "Property Management in Costa Rica | Hostmate",
+    description: "Airbnb & vacation rental management across Costa Rica. We handle listings, guest communication, cleaning & marketing. Book a free consultation.",
     url: "https://hostmatecostarica.com/",
     siteName: "Hostmate Costa Rica",
     images: [
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
         url: "https://hostmatecostarica.com/images/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Hostmate Costa Rica - Property Management in Nosara & Guanacaste",
+        alt: "Hostmate Costa Rica - Property Management in Costa Rica",
       },
     ],
     locale: "en_US",
@@ -38,8 +38,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Property Management in Nosara & Guanacaste | Hostmate Costa Rica",
-    description: "Airbnb & vacation rental management in Nosara, Guanacaste. We handle listings, guest communication, cleaning & marketing.",
+    title: "Property Management in Costa Rica | Hostmate",
+    description: "Airbnb & vacation rental management across Costa Rica. We handle listings, guest communication, cleaning & marketing.",
     images: ["https://hostmatecostarica.com/images/og-image.jpg"],
   },
 };
@@ -57,7 +57,7 @@ const localBusinessJsonLd = {
   "@id": "https://hostmatecostarica.com/#business",
   name: "Hostmate Costa Rica",
   description:
-    "Professional property management for Airbnb and vacation rentals in Nosara, Guanacaste, Costa Rica",
+    "Professional property management for Airbnb and vacation rentals across Costa Rica",
   url: "https://hostmatecostarica.com/",
   image: "https://hostmatecostarica.com/images/og-image.jpg",
   logo: "https://hostmatecostarica.com/assets/logo-hostmate.webp",
@@ -74,7 +74,7 @@ const localBusinessJsonLd = {
     latitude: 9.9762,
     longitude: -85.6629,
   },
-  areaServed: "Nosara, Guanacaste, Costa Rica",
+  areaServed: { "@type": "Country", name: "Costa Rica" },
   serviceType: [
     "Property Management",
     "Vacation Rental Management",
@@ -130,7 +130,7 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "(function(){var d=document.documentElement,p=location.pathname;if(p.indexOf('/es')===0)d.lang='es';var home=/^\\/(es\\/?)?$/.test(p),study=/^\\/(market-study|es\\/estudio-de-mercado)\\/?$/.test(p);if(!(home||study)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var seen=1;if(home)try{seen=sessionStorage.getItem('hm-intro');sessionStorage.setItem('hm-intro','1')}catch(e){seen=1}d.classList.add(seen?'enter':'intro');setTimeout(function(){d.classList.remove('intro','enter')},3300)})();",
+              "(function(){var d=document.documentElement,p=location.pathname;if(p.indexOf('/es')===0)d.lang='es';var home=/^\\/(es\\/?)?$/.test(p),study=/^\\/(market-study|es\\/estudio-de-mercado)\\/?$/.test(p);if(!(home||study)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var seen=1;if(home)try{seen=sessionStorage.getItem('hm-intro');sessionStorage.setItem('hm-intro','1')}catch(e){seen=1}d.classList.add(seen?'enter':'intro');setTimeout(function(){d.classList.remove('intro','enter')},4000)})();",
           }}
         />
 

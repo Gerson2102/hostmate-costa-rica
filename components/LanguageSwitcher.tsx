@@ -21,7 +21,7 @@ export function LanguageSwitcher() {
 
   return (
     <div
-      className="relative flex items-center bg-black/[0.04] rounded-full p-0.5"
+      className="relative flex items-center shrink-0 bg-current/10 rounded-full p-0.5"
       role="group"
       aria-label={t.a11y.languageSelection}
     >
@@ -43,7 +43,7 @@ export function LanguageSwitcher() {
           aria-label={option.name}
           aria-current={language === option.lang ? 'page' : undefined}
           className={`relative z-10 px-2.5 py-1 text-sm font-medium rounded-full transition-colors duration-200 ${
-            language === option.lang ? 'text-white' : 'text-muted hover:text-foreground'
+            language === option.lang ? 'text-white' : 'opacity-80 hover:opacity-100'
           }`}
         >
           {option.label}

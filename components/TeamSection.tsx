@@ -47,12 +47,8 @@ export function TeamSection() {
               />
 
               <div>
-                <h3 className="text-3xl lg:text-4xl font-bold text-foreground">{person.name}</h3>
-                <p className="text-primary-dark font-semibold mt-1">{person.role}</p>
-
-                <p className="text-foreground font-semibold text-lg mt-6 mb-4">
-                  {person.greeting}
-                </p>
+                <h3 className="text-3xl lg:text-4xl font-bold text-foreground">{person.greeting}</h3>
+                <p className="text-primary-dark font-semibold mt-2 mb-6">{person.role}</p>
 
                 <p className="text-muted text-base lg:text-lg leading-relaxed whitespace-pre-line">
                   {person.bio}
